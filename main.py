@@ -209,8 +209,10 @@ def draw_robot(cv):
     cv.rect(cx - 52, 826, cx + 52, 842, FLOUR_SHADE)
     for dx, dy, r in ((-72, 760, 34), (58, 806, 42), (-18, 882, 30),
                       (92, 716, 24), (-102, 850, 22)):
-        cv.ellipse(cx + dx, dy, r, r * 0.62, FLOUR)     # apron flour
-    cv.ellipse(cx + 30, 862, 20, 13, FLOUR_SHADE)
+        cv.ellipse(cx + dx, dy, r, r * 0.62, FLOUR_SHADE)  # apron flour
+    cv.ellipse(cx + 30, 862, 20, 13, FLOUR)
+    cv.ellipse(cx - 152, 812, 26, 40, FLOUR)           # flour on sweater
+    cv.ellipse(cx + 156, 776, 22, 34, FLOUR_SHADE)
     # Arms raised high, elbows bent with effort, toward the board.
     cv.thick_line([(cx - 150, 706), (cx - 238, 560), (cx - 196, 386)],
                   52, TEAL)
@@ -263,10 +265,12 @@ def draw_robot(cv):
 
 
 def draw_loaf(cv):
-    # Tilted board, held high; the loaf leans with it.
-    cv.polygon([(238, 352), (792, 296), (798, 330), (244, 388)], WOOD)
-    cv.polygon([(244, 376), (798, 318), (798, 330), (244, 388)], WOOD_DARK)
-    cv.thick_line([(300, 366), (740, 318)], 6, WOOD_DARK)   # board grain
+    # Tilted board, held high; ends stick out past the loaf so the
+    # hoist reads at a glance, and the loaf leans with it.
+    cv.polygon([(196, 366), (836, 302), (842, 340), (202, 406)], WOOD)
+    cv.polygon([(202, 392), (842, 326), (842, 340), (202, 406)], WOOD_DARK)
+    cv.thick_line([(262, 382), (782, 326)], 6, WOOD_DARK)   # board grain
+    cv.ellipse(238, 376, 30, 12, FLOUR)                 # flour on board
     # Lopsided loaf: proud dome on the left, sagging shoulder right,
     # one droop already sliding over the board's edge.
     cv.ellipse(742, 356, 52, 74, CRUST_DARK)            # the droop
@@ -275,9 +279,14 @@ def draw_loaf(cv):
     cv.ellipse(428, 262, 216, 128, CRUST)               # proud left dome
     cv.ellipse(420, 238, 186, 104, CRUST_LIGHT)
     cv.ellipse(648, 272, 128, 66, CRUST_LIGHT)
-    cv.ellipse(330, 300, 90, 74, CRUST_DARK)            # toasted heel
-    cv.ellipse(430, 196, 128, 44, FLOUR)                # flour dusting
-    cv.ellipse(610, 226, 84, 30, FLOUR_SHADE)
+    cv.ellipse(322, 306, 72, 56, CRUST_DARK)            # toasted heel
+    cv.ellipse(356, 330, 150, 42, CRUST_DARK)           # shadowed underside
+    cv.ellipse(428, 262, 216, 128, CRUST)               # redraw dome over it
+    cv.ellipse(420, 238, 186, 104, CRUST_LIGHT)
+    cv.ellipse(648, 272, 128, 66, CRUST_LIGHT)
+    cv.ellipse(408, 192, 84, 26, FLOUR)                 # flour dusting
+    cv.ellipse(596, 222, 56, 20, FLOUR_SHADE)
+    cv.ellipse(300, 232, 36, 16, FLOUR_SHADE)
     # Scoring slashes, opened like a grin on the proud side only.
     for x0, y0, x1, y1 in ((322, 262, 392, 222), (414, 244, 484, 206),
                            (506, 240, 566, 212)):
